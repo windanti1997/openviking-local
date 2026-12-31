@@ -7,3 +7,5 @@
 !/deploy.py
 !/claude_mcp.py
 !/studio_fix.py
+!/guarded_server.py
+!/test_guard.py

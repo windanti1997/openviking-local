@@ -174,7 +174,8 @@ def serve(root, port, conf, url):
             children.append(sp.Popen(["ollama", "serve"], env=env, cwd=root))
             wait_ready(OLLAMA + "/api/tags", children[-1], 45)
         models(env)
-        server = sp.Popen([str(binary(root, "openviking-server")), "--config", str(conf)],
+        server = sp.Popen([str(binary(root, "python")), str(REPO / "guarded_server.py"),
+                           "--config", str(conf)],
                           cwd=root, env=env)
         children.append(server)
         wait_ready(url + "/ready", server, 180)
